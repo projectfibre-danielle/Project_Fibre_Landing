@@ -1,1 +1,490 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Fibre — Operation: Free Your Fibre</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coder-green': '#00FF41',
+        'phosphor-dim': '#008B1E',
+        'phosphor-soft': '#72FF70',
+        'dark-primary': '#00FF41',
+        'dark-on-primary': '#000000',
+        'dark-primary-container': '#003907',
+        'dark-on-primary-container': '#72FF70',
+        'dark-secondary': '#6EDE69',
+        'dark-on-secondary': '#000000',
+        'dark-secondary-container': '#002203',
+        'dark-on-secondary-container': '#00FF41',
+        'dark-error': '#FF5449',
+        'dark-on-error': '#000000',
+        'dark-background': '#000000',
+        'dark-on-background': '#00FF41',
+        'dark-surface': '#050705',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#0A0F0A',
+        'dark-surface-container': '#0E140E',
+        'dark-surface-container-high': '#141D14',
+        'dark-surface-container-highest': '#1C281C',
+        'dark-on-surface': '#00FF41',
+        'dark-on-surface-variant': '#72FF70',
+        'dark-outline': '#008B1E',
+        'dark-outline-variant': '#00530E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DotGothic16"', 'sans-serif'],
+        'headline': ['"DotGothic16"', 'sans-serif'],
+        'title': ['"DotGothic16"', 'sans-serif'],
+        'body': ['"DotGothic16"', 'sans-serif'],
+        'label': ['"DotGothic16"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
 
+    /* Subtle CRT scanline overlay inside terminal screens */
+    .crt-scanlines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 255, 65, 0.04) 0px,
+        rgba(0, 255, 65, 0.04) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+
+    /* Blinking terminal block cursor */
+    @keyframes cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .animate-cursor {
+      animation: cursor-blink 1s steps(1, end) infinite;
+    }
+
+    /* UFO gentle hover */
+    @keyframes ufo-hover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-ufo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ufo-hover 2.8s ease-in-out infinite;
+    }
+
+    /* Tractor beam pulse */
+    @keyframes beam-pulse {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.55; }
+    }
+    .animate-beam {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: beam-pulse 1.8s ease-in-out infinite;
+    }
+
+    /* Ball of yarn levitating upward in the beam */
+    @keyframes yarn-levitate {
+      0% { transform: translateY(18px) rotate(0deg) scale(1); opacity: 0.85; }
+      50% { transform: translateY(-10px) rotate(8deg) scale(1.03); opacity: 1; }
+      100% { transform: translateY(18px) rotate(0deg) scale(1); opacity: 0.85; }
+    }
+    .animate-yarn {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: yarn-levitate 3.4s ease-in-out infinite;
+    }
+
+    /* Rising beam particles */
+    @keyframes particle-rise {
+      0% { transform: translateY(28px); opacity: 0; }
+      25% { opacity: 0.9; }
+      80% { opacity: 0.9; }
+      100% { transform: translateY(-32px); opacity: 0; }
+    }
+    .animate-particle-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: particle-rise 2.2s linear infinite;
+    }
+    .animate-particle-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: particle-rise 2.2s linear 0.7s infinite;
+    }
+    .animate-particle-3 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: particle-rise 2.2s linear 1.4s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-cursor,
+      .animate-ufo,
+      .animate-beam,
+      .animate-yarn,
+      .animate-particle-1,
+      .animate-particle-2,
+      .animate-particle-3 {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <!-- Outer Black Void -->
+  <div class="min-h-screen w-full bg-dark-background px-gutter-md py-gutter-lg md:px-gutter-xl md:py-section flex flex-col items-center justify-center">
+
+    <!-- Black Manila Folder Wrapper -->
+    <div class="w-full max-w-5xl flex flex-col">
+
+      <!-- Manila Folder Top Index Tabs -->
+      <nav aria-label="Dossier folder tabs" class="flex items-end justify-between gap-gutter-sm px-gutter-sm md:px-gutter-md">
+        <div class="flex items-end gap-gutter-xs md:gap-gutter-sm">
+          <!-- Active Folder Tab -->
+          <div class="bg-dark-surface-container-low border-t-2 border-x-2 border-dark-primary rounded-t-sm px-gutter-md py-gutter-sm -mb-[2px] z-10 flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase">DOSSIER // PROJECT FIBRE</span>
+          </div>
+
+          <!-- Secondary Folder Tab: Weave -->
+          <a href="#weave-module" class="hidden sm:flex items-center gap-gutter-xs bg-dark-surface border-t border-x border-dark-outline-variant rounded-t-sm px-gutter-md py-gutter-xs text-dark-on-surface-variant hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">01: WEAVE</span>
+          </a>
+
+          <!-- Secondary Folder Tab: Blog -->
+          <a href="#blog-module" class="hidden sm:flex items-center gap-gutter-xs bg-dark-surface border-t border-x border-dark-outline-variant rounded-t-sm px-gutter-md py-gutter-xs text-dark-on-surface-variant hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">02: BLOG</span>
+          </a>
+        </div>
+
+        <!-- Folder Classification Stamp -->
+        <div class="pb-gutter-xs hidden md:flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">FILE_ID: PF-001 // CLASSIFIED</span>
+        </div>
+      </nav>
+
+      <!-- Black Manila Folder Body -->
+      <main class="relative bg-dark-surface-container-low border-2 border-dark-outline rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Folder Top Crease & Hardware Header -->
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="assets/logo.png" alt="Project Fibre logo" class="h-10 w-10 object-contain">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">MANILA_FOLDER // CONTROL_TERMINAL</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary uppercase">PROJECT FIBRE</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm bg-dark-background border border-dark-outline px-gutter-md py-gutter-xs rounded-sm">
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">sensors</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase">SIGNAL: LOCKED</span>
+          </div>
+        </header>
+
+        <!-- Recessed Control Terminal Window -->
+        <section aria-label="Control terminal readout" class="bg-dark-background border-2 border-dark-primary rounded-sm overflow-hidden">
+
+          <!-- Terminal Chrome Bar -->
+          <div class="bg-dark-surface-container border-b border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">terminal</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase">PF_CTRL_TERM // TTY0</span>
+            </div>
+            <button id="replay-type-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-surface-container-low border border-dark-outline rounded-sm text-dark-on-surface-variant hover:bg-dark-primary hover:text-dark-on-primary hover:border-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined" aria-hidden="true">replay</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">REPLAY</span>
+            </button>
+          </div>
+
+          <!-- Terminal Split Grid: Left = Type Animation & Brief, Right = UFO Beaming Yarn -->
+          <div class="crt-scanlines p-gutter-md md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+
+            <!-- Left Column: Type Animation & Mission Readout -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant uppercase">
+                  &gt; PROJECT FIBRE
+                </p>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-secondary uppercase">
+                  &gt; OPERATION:
+                </p>
+                <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-primary uppercase flex items-center flex-wrap gap-gutter-xs">
+                  <span id="typed-slogan" data-design-text-token="display-lg">FREE YOUR FIBRE</span><span aria-hidden="true" class="inline-block w-4 h-8 md:h-10 bg-dark-primary animate-cursor"></span>
+                </h1>
+              </div>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+                Digital weaving tools and field dispatches for makers, coders, and textile explorers. Choose a terminal module below to launch the app or enter the logs.
+              </p>
+
+              <!-- Quick Terminal Prompt Line -->
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">READY // SELECT DESTINATION:</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase">[1] WEAVE APP</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase">[2] BLOG LOGS</span>
+              </div>
+            </div>
+
+            <!-- Right Column: UFO Beaming Up a Ball of Yarn Animation -->
+            <div class="lg:col-span-5 flex flex-col">
+              <div class="bg-dark-surface border border-dark-outline rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">CAM_04 // EXTRACTION</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase">ACTIVE</span>
+                </div>
+
+                <!-- Animated SVG: Pixel-Styled UFO Beaming Up a Ball of Yarn -->
+                <div class="w-full flex items-center justify-center py-gutter-sm">
+                  <svg viewBox="0 0 240 220" class="w-full max-w-[240px] h-auto" role="img" aria-label="Animated UFO beaming up a ball of yarn in coder green">
+                    <defs>
+                      <linearGradient id="tractorBeamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#00FF41" stop-opacity="0.65"></stop>
+                        <stop offset="65%" stop-color="#00FF41" stop-opacity="0.22"></stop>
+                        <stop offset="100%" stop-color="#00FF41" stop-opacity="0.02"></stop>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Background Pixel Stars -->
+                    <rect x="24" y="22" width="4" height="4" fill="#008B1E"></rect>
+                    <rect x="206" y="34" width="4" height="4" fill="#008B1E"></rect>
+                    <rect x="38" y="92" width="3" height="3" fill="#00530E"></rect>
+                    <rect x="198" y="114" width="3" height="3" fill="#008B1E"></rect>
+                    <rect x="28" y="168" width="4" height="4" fill="#00530E"></rect>
+                    <rect x="210" y="176" width="4" height="4" fill="#00530E"></rect>
+
+                    <!-- Tractor Beam Cone -->
+                    <g class="animate-beam">
+                      <polygon points="94,74 146,74 186,204 54,204" fill="url(#tractorBeamGrad)"></polygon>
+                      <line x1="94" y1="74" x2="54" y2="204" stroke="#00FF41" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                      <line x1="146" y1="74" x2="186" y2="204" stroke="#00FF41" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                    </g>
+
+                    <!-- Rising Pixel Particles in Beam -->
+                    <rect x="100" y="148" width="4" height="4" fill="#72FF70" class="animate-particle-1"></rect>
+                    <rect x="136" y="164" width="4" height="4" fill="#00FF41" class="animate-particle-2"></rect>
+                    <rect x="118" y="182" width="4" height="4" fill="#72FF70" class="animate-particle-3"></rect>
+
+                    <!-- Ground Line -->
+                    <line x1="20" y1="204" x2="220" y2="204" stroke="#008B1E" stroke-width="2"></line>
+
+                    <!-- Levitating Ball of Yarn -->
+                    <g class="animate-yarn">
+                      <!-- Trailing Yarn Thread -->
+                      <path d="M 142 152 Q 160 162 152 178 Q 146 190 164 194" fill="none" stroke="#00FF41" stroke-width="2.5" stroke-linecap="square"></path>
+                      <!-- Yarn Ball Outer Circle -->
+                      <circle cx="120" cy="144" r="24" fill="#000000" stroke="#00FF41" stroke-width="3"></circle>
+                      <!-- Crisscrossing Yarn Strands -->
+                      <path d="M 101 134 Q 120 124 139 134" fill="none" stroke="#00FF41" stroke-width="2"></path>
+                      <path d="M 97 144 Q 120 132 143 144" fill="none" stroke="#72FF70" stroke-width="2"></path>
+                      <path d="M 101 154 Q 120 144 139 154" fill="none" stroke="#00FF41" stroke-width="2"></path>
+                      <path d="M 108 123 Q 114 144 106 164" fill="none" stroke="#00FF41" stroke-width="2"></path>
+                      <path d="M 124 120 Q 130 144 122 167" fill="none" stroke="#72FF70" stroke-width="2"></path>
+                      <path d="M 134 126 Q 122 146 136 161" fill="none" stroke="#00FF41" stroke-width="2"></path>
+                    </g>
+
+                    <!-- UFO Craft -->
+                    <g class="animate-ufo">
+                      <!-- Top Antenna -->
+                      <line x1="120" y1="18" x2="120" y2="28" stroke="#00FF41" stroke-width="2"></line>
+                      <rect x="118" y="14" width="4" height="4" fill="#72FF70"></rect>
+                      <!-- Glass Dome -->
+                      <path d="M 96 46 C 96 28, 144 28, 144 46 Z" fill="#003907" stroke="#00FF41" stroke-width="2.5"></path>
+                      <!-- Saucer Hull -->
+                      <ellipse cx="120" cy="54" rx="46" ry="13" fill="#0A0F0A" stroke="#00FF41" stroke-width="2.5"></ellipse>
+                      <!-- Saucer Lights -->
+                      <rect x="86" y="52" width="6" height="4" fill="#00FF41"></rect>
+                      <rect x="106" y="55" width="6" height="4" fill="#72FF70"></rect>
+                      <rect x="128" y="55" width="6" height="4" fill="#72FF70"></rect>
+                      <rect x="148" y="52" width="6" height="4" fill="#00FF41"></rect>
+                      <!-- Emitter Ring -->
+                      <rect x="102" y="67" width="36" height="6" fill="#003907" stroke="#00FF41" stroke-width="2"></rect>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="flex items-center justify-between border-t border-dark-outline-variant pt-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">TARGET: YARN_SPHERE</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase">BEAM: 100%</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Destination Modules Grid: Project Fibre: Weave & Project Fibre: Blog -->
+        <section aria-label="Project Fibre destinations" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Destination 1: Project Fibre: Weave (App) -->
+          <!-- COMPONENT: card-action -->
+          <article id="weave-module" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-dark-surface-container border border-dark-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">grid_on</span>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary uppercase">PROJECT FIBRE: WEAVE</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-primary bg-dark-primary px-gutter-sm py-gutter-xs rounded-sm uppercase shrink-0">APP</span>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Draft, simulate, and export .WIF weaving patterns inside a crisp coder-green loom terminal. Built for weavers who think in grids.
+                </p>
+              </div>
+            </div>
+            <footer>
+              <!-- COMPONENT: button-primary -->
+              <a href="https://weave.projectfibre.com" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary border border-dark-primary rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-surface hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+                <span data-design-text-token="label-lg">&gt; LAUNCH WEAVE</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Destination 2: Project Fibre: Blog (Blog) -->
+          <!-- COMPONENT: card-action -->
+          <article id="blog-module" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-dark-surface-container border border-dark-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">article</span>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary uppercase">PROJECT FIBRE: BLOG</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase shrink-0">LOGS</span>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Field dispatches, weaving mathematics, UFO sightings, and devlogs from inside the Project Fibre dossier.
+                </p>
+              </div>
+            </div>
+            <footer>
+              <!-- COMPONENT: button-secondary -->
+              <a href="https://blog.projectfibre.com" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md bg-dark-surface-container-low text-dark-primary border border-dark-outline rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-primary hover:text-dark-on-primary hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+                <span data-design-text-token="label-lg">&gt; READ BLOG</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- Manila Folder Bottom Footer Strip -->
+        <footer class="border-t border-dark-outline-variant pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">PROJECT FIBRE // DOSSIER_01</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">STATUS: ALL CHANNELS NOMINAL</span>
+        </footer>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var target = document.getElementById('typed-slogan');
+      var replayBtn = document.getElementById('replay-type-btn');
+      if (!target) return;
+
+      var fullText = 'FREE YOUR FIBRE';
+      var timerId = null;
+
+      function runTypeAnimation() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          target.textContent = fullText;
+          return;
+        }
+        var index = 0;
+        target.textContent = '';
+        timerId = setInterval(function () {
+          index += 1;
+          target.textContent = fullText.slice(0, index);
+          if (index >= fullText.length) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+        }, 65);
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', runTypeAnimation);
+      }
+
+      runTypeAnimation();
+    })();
+  </script>
+
+
+
+</body></html>
