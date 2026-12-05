@@ -1,2 +1,2 @@
 # Project_Fibre_Landing
-landing page from Project Fibre
+landing page for Project Fibre redirects to app and blog
