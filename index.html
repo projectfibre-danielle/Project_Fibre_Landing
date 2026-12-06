@@ -1,7 +1,71 @@
 <!DOCTYPE html><html lang="en" class="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Fibre — Operation: Free Your Fibre</title>
+  <title>Project Fibre — Free Weaving Draft Software, Tutorials &amp; Fiber Arts</title>
+  <meta name="description" content="Draft, simulate, and export .WIF weaving patterns with Project Fibre Weave, and explore weaving math, tutorials, and devlogs on the Project Fibre Blog.">
+  <link rel="canonical" href="https://projectfibre.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Project Fibre">
+  <meta property="og:url" content="https://projectfibre.com/">
+  <meta property="og:title" content="Project Fibre — Free Weaving Draft Software, Tutorials &amp; Fiber Arts">
+  <meta property="og:description" content="Draft, simulate, and export .WIF weaving patterns with Project Fibre Weave, and explore weaving math, tutorials, and devlogs on the Project Fibre Blog.">
+  <meta property="og:image" content="https://projectfibre.com/assets/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Project Fibre — Free Weaving Draft Software, Tutorials &amp; Fiber Arts">
+  <meta name="twitter:description" content="Draft, simulate, and export .WIF weaving patterns with Project Fibre Weave, and explore weaving math, tutorials, and devlogs on the Project Fibre Blog.">
+  <meta name="twitter:image" content="https://projectfibre.com/assets/logo.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://projectfibre.com/#organization",
+        "name": "Project Fibre",
+        "url": "https://projectfibre.com/",
+        "logo": "https://projectfibre.com/assets/logo.png",
+        "description": "Digital weaving draft tools, fiber arts tutorials, and field dispatches for weavers and textile makers.",
+        "sameAs": [
+          "https://weave.projectfibre.com",
+          "https://blog.projectfibre.com"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://projectfibre.com/#website",
+        "url": "https://projectfibre.com/",
+        "name": "Project Fibre",
+        "description": "Free weaving draft software, .WIF pattern tools, fiber arts tutorials, and weaving mathematics.",
+        "publisher": {
+          "@id": "https://projectfibre.com/#organization"
+        },
+        "hasPart": [
+          {
+            "@type": "WebApplication",
+            "name": "Project Fibre: Weave",
+            "url": "https://weave.projectfibre.com",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "All",
+            "description": "Free browser-based weaving draft software to create, simulate, and export .WIF patterns."
+          },
+          {
+            "@type": "Blog",
+            "name": "Project Fibre: Blog",
+            "url": "https://blog.projectfibre.com",
+            "description": "Fiber arts tutorials, weaving mathematics, field dispatches, and development logs."
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -275,7 +339,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   &gt; OPERATION:
                 </p>
                 <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-primary uppercase flex items-center flex-wrap gap-gutter-xs">
-                  <span id="typed-slogan" data-design-text-token="display-lg">FREE YOUR FIBRE</span><span aria-hidden="true" class="inline-block w-4 h-8 md:h-10 bg-dark-primary animate-cursor"></span>
+                  <span class="sr-only">Project Fibre: </span><span id="typed-slogan" data-design-text-token="display-lg">FREE YOUR FIBRE</span><span aria-hidden="true" class="inline-block w-4 h-8 md:h-10 bg-dark-primary animate-cursor"></span>
                 </h1>
               </div>
 
@@ -286,8 +350,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <!-- Quick Terminal Prompt Line -->
               <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">READY // SELECT DESTINATION:</span>
-                <a href="https://weave.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">[1] WEAVE APP</a>
-                <a href="https://blog.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">[2] BLOG LOGS</a>
+                <a href="https://weave.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">[1] WEAVE DRAFT APP</a>
+                <a href="https://blog.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">[2] FIBER ARTS BLOG</a>
               </div>
             </div>
 
@@ -463,14 +527,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </header>
               <div>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                  Draft, simulate, and export .WIF weaving patterns inside a crisp coder-green loom terminal for those who get kraken. Built for weavers who think in grids.
+                  Free browser-based weaving draft software to create, simulate, and export .WIF weaving patterns inside a crisp coder-green loom terminal. Built for handweavers who think in grids, shafts, and treadling.
                 </p>
               </div>
             </div>
             <footer>
               <!-- COMPONENT: button-primary -->
-              <a href="https://weave.projectfibre.com" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary border border-dark-primary rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-surface hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-                <span data-design-text-token="label-lg">&gt; LAUNCH WEAVE</span>
+              <a href="https://weave.projectfibre.com" title="Launch Project Fibre: Weave — Free Weaving Draft Software" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary border border-dark-primary rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-surface hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+                <span data-design-text-token="label-lg">&gt; LAUNCH WEAVE DRAFT APP</span>
                 <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
               </a>
             </footer>
@@ -489,14 +553,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </header>
               <div>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                  Field dispatches, weaving mathematics, UFO sightings, and devlogs from inside the Project Fibre dossier.
+                  Field dispatches, fiber arts tutorials, weaving mathematics, UFO sightings, and devlogs from inside the Project Fibre dossier.
                 </p>
               </div>
             </div>
             <footer>
               <!-- COMPONENT: button-secondary -->
-              <a href="https://blog.projectfibre.com" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md bg-dark-surface-container-low text-dark-primary border border-dark-outline rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-primary hover:text-dark-on-primary hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-                <span data-design-text-token="label-lg">&gt; READ BLOG</span>
+              <a href="https://blog.projectfibre.com" title="Read Project Fibre: Blog — Fiber Arts Tutorials &amp; Weaving Math" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md bg-dark-surface-container-low text-dark-primary border border-dark-outline rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-primary hover:text-dark-on-primary hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+                <span data-design-text-token="label-lg">&gt; READ BLOG &amp; TUTORIALS</span>
                 <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
               </a>
             </footer>
