@@ -1,22 +1,22 @@
 <!DOCTYPE html><html lang="en" class="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Fibre — Free Weaving Draft Software, Tutorials &amp; Fiber Arts</title>
-  <meta name="description" content="Draft, simulate, and export .WIF weaving patterns with Project Fibre Weave, and explore weaving math, tutorials, and devlogs on the Project Fibre Blog.">
+  <title>Project Fibre: Weave — Free Online Weaving Draft App &amp; Pattern Editor</title>
+  <meta name="description" content="Project Fibre: Weave is a free online weaving draft app for 2–16 shafts and 2–18 treadles with interactive grids, .WIF import/export, and a yarn stash calculator.">
   <link rel="canonical" href="https://projectfibre.com/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Project Fibre">
   <meta property="og:url" content="https://projectfibre.com/">
-  <meta property="og:title" content="Project Fibre — Free Weaving Draft Software, Tutorials &amp; Fiber Arts">
-  <meta property="og:description" content="Draft, simulate, and export .WIF weaving patterns with Project Fibre Weave, and explore weaving math, tutorials, and devlogs on the Project Fibre Blog.">
+  <meta property="og:title" content="Project Fibre: Weave — Free Online Weaving Draft App &amp; Pattern Editor">
+  <meta property="og:description" content="Project Fibre: Weave is a free online weaving draft app for 2–16 shafts and 2–18 treadles with interactive grids, .WIF import/export, and a yarn stash calculator.">
   <meta property="og:image" content="https://projectfibre.com/assets/logo.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Project Fibre — Free Weaving Draft Software, Tutorials &amp; Fiber Arts">
-  <meta name="twitter:description" content="Draft, simulate, and export .WIF weaving patterns with Project Fibre Weave, and explore weaving math, tutorials, and devlogs on the Project Fibre Blog.">
+  <meta name="twitter:title" content="Project Fibre: Weave — Free Online Weaving Draft App &amp; Pattern Editor">
+  <meta name="twitter:description" content="Project Fibre: Weave is a free online weaving draft app for 2–16 shafts and 2–18 treadles with interactive grids, .WIF import/export, and a yarn stash calculator.">
   <meta name="twitter:image" content="https://projectfibre.com/assets/logo.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -30,7 +30,7 @@
         "name": "Project Fibre",
         "url": "https://projectfibre.com/",
         "logo": "https://projectfibre.com/assets/logo.png",
-        "description": "Digital weaving draft tools, fiber arts tutorials, and field dispatches for weavers and textile makers.",
+        "description": "Free browser-based weaving draft software, fiber arts tutorials, and weaving mathematics tools for handweavers.",
         "sameAs": [
           "https://weave.projectfibre.com",
           "https://blog.projectfibre.com"
@@ -41,24 +41,91 @@
         "@id": "https://projectfibre.com/#website",
         "url": "https://projectfibre.com/",
         "name": "Project Fibre",
-        "description": "Free weaving draft software, .WIF pattern tools, fiber arts tutorials, and weaving mathematics.",
+        "description": "Home of Project Fibre: Weave, a free online weaving draft app, and Project Fibre: Blog for weaving guides and textile mathematics.",
         "publisher": {
           "@id": "https://projectfibre.com/#organization"
         },
         "hasPart": [
           {
-            "@type": "WebApplication",
-            "name": "Project Fibre: Weave",
-            "url": "https://weave.projectfibre.com",
-            "applicationCategory": "DesignApplication",
-            "operatingSystem": "All",
-            "description": "Free browser-based weaving draft software to create, simulate, and export .WIF patterns."
+            "@id": "https://weave.projectfibre.com/#app"
           },
           {
-            "@type": "Blog",
-            "name": "Project Fibre: Blog",
-            "url": "https://blog.projectfibre.com",
-            "description": "Fiber arts tutorials, weaving mathematics, field dispatches, and development logs."
+            "@id": "https://blog.projectfibre.com/#blog"
+          }
+        ]
+      },
+      {
+        "@type": ["WebApplication", "SoftwareApplication"],
+        "@id": "https://weave.projectfibre.com/#app",
+        "name": "Project Fibre: Weave",
+        "url": "https://weave.projectfibre.com",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser",
+        "browserRequirements": "Requires HTML5 and JavaScript",
+        "isAccessibleForFree": true,
+        "description": "Free online 2–16 shaft and 2–18 treadle weaving draft editor with interactive threading, tie-up, and treadling grids, .WIF import/export, real-time drawdown preview, and a yarn stash calculator.",
+        "creator": {
+          "@id": "https://projectfibre.com/#organization"
+        },
+        "featureList": [
+          "Multi-shaft weaving draft editor supporting 2–16 shafts and 2–18 treadles",
+          "Interactive threading, tie-up, treadling, and liftplan grids",
+          "WIF (Weaving Information File) import and export",
+          "Real-time fabric drawdown and color-and-weave simulation",
+          "Reed sleying plan calculating starting dent and sleying pattern (e.g., 1-1-1-2) from woven width, reed width, EPI, and DPI",
+          "Built-in yarn stash calculator and warp/weft estimator"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Blog",
+        "@id": "https://blog.projectfibre.com/#blog",
+        "name": "Project Fibre: Blog",
+        "url": "https://blog.projectfibre.com",
+        "description": "Field dispatches, weaving guides, weaving mathematics, UFO sightings, and devlogs from inside the Project Fibre dossier.",
+        "publisher": {
+          "@id": "https://projectfibre.com/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://projectfibre.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Project Fibre: Weave free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Project Fibre: Weave is 100% free online weaving draft software—no subscriptions, no desktop installs, and no paywalls. Open your browser and start drafting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it support .WIF files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Import existing .WIF (Weaving Information File) drafts to inspect or remix them, and export your finished patterns as standard .WIF files for sharing or loom transfer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many shafts and treadles can I draft with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can draft anywhere from 2 to 16 shafts and 2 to 18 treadles, covering everything from classic 4-shaft and 8-shaft weaves up to full 16-shaft structures with editable threading, tie-up, treadling, and liftplans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What else is inside the Weave terminal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Beyond the multi-shaft draft grid, Project Fibre: Weave includes real-time drawdown simulation, color-and-weave repeat tools, a yarn stash calculator, and a reed sleying plan that uses woven width, reed width, EPI, and DPI to calculate your starting dent and sleying pattern (such as 1-1-1-2)."
+            }
           }
         ]
       }
@@ -284,6 +351,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#blog-module" class="hidden sm:flex items-center gap-gutter-xs bg-dark-surface border-t border-x border-dark-outline-variant rounded-t-sm px-gutter-md py-gutter-xs text-dark-on-surface-variant hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
             <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">02: BLOG</span>
           </a>
+
+          <!-- Secondary Folder Tab: Specs -->
+          <a href="#specs-module" class="hidden md:flex items-center gap-gutter-xs bg-dark-surface border-t border-x border-dark-outline-variant rounded-t-sm px-gutter-md py-gutter-xs text-dark-on-surface-variant hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">03: SPECS</span>
+          </a>
+
+          <!-- Secondary Folder Tab: FAQ -->
+          <a href="#faq-module" class="hidden md:flex items-center gap-gutter-xs bg-dark-surface border-t border-x border-dark-outline-variant rounded-t-sm px-gutter-md py-gutter-xs text-dark-on-surface-variant hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">04: FAQ</span>
+          </a>
         </div>
 
         <!-- Folder Classification Stamp -->
@@ -305,10 +382,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <div class="flex items-center gap-gutter-sm bg-dark-background border border-dark-outline px-gutter-md py-gutter-xs rounded-sm">
-            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">sensors</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase">SIGNAL: LOCKED</span>
-          </div>
+          <nav aria-label="Primary cross-subdomain navigation" class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="https://weave.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm bg-dark-primary text-dark-on-primary border border-dark-primary px-gutter-md py-gutter-xs rounded-sm uppercase hover:bg-dark-surface hover:text-dark-primary transition-colors duration-state-change ease-state-change">Launch Weave App</a>
+            <a href="https://blog.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm bg-dark-background text-dark-primary border border-dark-outline px-gutter-md py-gutter-xs rounded-sm uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">Weaving Guides &amp; Blog</a>
+            <div class="hidden sm:flex items-center gap-gutter-sm bg-dark-background border border-dark-outline px-gutter-md py-gutter-xs rounded-sm">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">sensors</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase">SIGNAL: LOCKED</span>
+            </div>
+          </nav>
         </header>
 
         <!-- Recessed Control Terminal Window -->
@@ -343,15 +424,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </h1>
               </div>
 
+              <!-- Bottom Line Up Front (BLUF) AI-Quotable Summary -->
               <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
-                Digital weaving tools, field dispatches, satellite transmissions for fiddly handed fiber fanatics. Choose a terminal module below to launch the app or enter the logs.
+                Project Fibre: Weave is a free, browser-based weaving draft editor built for fiddly handed fiber fanatics and weavers who think in grids. Draft 2–16 shaft, 2–18 treadle patterns across interactive threading, tie-up, and treadling grids, import and export .WIF files, simulate live drawdowns, and calculate warp and weft yardage with the yarn stash calculator.
               </p>
 
               <!-- Quick Terminal Prompt Line -->
               <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">READY // SELECT DESTINATION:</span>
-                <a href="https://weave.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">[1] WEAVE DRAFT APP</a>
-                <a href="https://blog.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">[2] FIBER ARTS BLOG</a>
+                <a href="https://weave.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">[1] LAUNCH WEAVE APP</a>
+                <a href="https://blog.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary border border-dark-outline px-gutter-sm py-gutter-xs rounded-sm uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">[2] WEAVING GUIDES &amp; BLOG</a>
               </div>
             </div>
 
@@ -527,14 +609,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </header>
               <div>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                  Free browser-based weaving draft software to create, simulate, and export .WIF weaving patterns inside a crisp coder-green loom terminal. Built for handweavers who think in grids, shafts, and treadling.
+                  Draft 2–16 shaft and 2–18 treadle patterns, simulate live drawdowns, and export .WIF files inside a crisp coder-green loom terminal for those who get kraken. Built for weavers who think in grids.
                 </p>
               </div>
             </div>
             <footer>
               <!-- COMPONENT: button-primary -->
-              <a href="https://weave.projectfibre.com" title="Launch Project Fibre: Weave — Free Weaving Draft Software" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary border border-dark-primary rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-surface hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-                <span data-design-text-token="label-lg">&gt; LAUNCH WEAVE DRAFT APP</span>
+              <a href="https://weave.projectfibre.com" title="Launch Project Fibre: Weave — Free Online Weaving Draft App" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary border border-dark-primary rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-surface hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+                <span data-design-text-token="label-lg">&gt; LAUNCH WEAVE APP</span>
                 <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
               </a>
             </footer>
@@ -553,14 +635,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </header>
               <div>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                  Field dispatches, fiber arts tutorials, weaving mathematics, UFO sightings, and devlogs from inside the Project Fibre dossier.
+                  Field dispatches, weaving guides, weaving mathematics, UFO sightings, and devlogs from inside the Project Fibre dossier.
                 </p>
               </div>
             </div>
             <footer>
               <!-- COMPONENT: button-secondary -->
-              <a href="https://blog.projectfibre.com" title="Read Project Fibre: Blog — Fiber Arts Tutorials &amp; Weaving Math" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md bg-dark-surface-container-low text-dark-primary border border-dark-outline rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-primary hover:text-dark-on-primary hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-                <span data-design-text-token="label-lg">&gt; READ BLOG &amp; TUTORIALS</span>
+              <a href="https://blog.projectfibre.com" title="Read Project Fibre: Blog — Weaving Guides &amp; Fiber Arts Tutorials" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md bg-dark-surface-container-low text-dark-primary border border-dark-outline rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-primary hover:text-dark-on-primary hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+                <span data-design-text-token="label-lg">&gt; WEAVING GUIDES &amp; BLOG</span>
                 <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
               </a>
             </footer>
@@ -568,9 +650,103 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         </section>
 
+        <!-- Key Features & Specs Table -->
+        <section id="specs-module" aria-labelledby="specs-heading" class="bg-dark-surface-container border border-dark-outline rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">tune</span>
+              <h2 id="specs-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary uppercase">KEY FEATURES &amp; SPECS // PROJECT FIBRE: WEAVE</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">SPEC_SHEET // REV_1</span>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <caption class="sr-only">Technical specifications and features of Project Fibre: Weave browser-based weaving software</caption>
+              <thead>
+                <tr class="border-b border-dark-outline-variant">
+                  <th scope="col" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-primary uppercase">CAPABILITY</th>
+                  <th scope="col" class="py-gutter-sm font-label text-label-sm text-dark-primary uppercase">SPECIFICATION</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-dark-outline-variant font-body text-body-md text-dark-on-surface-variant">
+                <tr>
+                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Drafting Grid</th>
+                  <td class="py-gutter-sm">2–16 shafts and 2–18 treadles with interactive threading, tie-up, treadling, and liftplan editing.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">.WIF File I/O</th>
+                  <td class="py-gutter-sm">Standard Weaving Information File (.WIF) import and export so drafts move cleanly between looms and software.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Live Drawdown</th>
+                  <td class="py-gutter-sm">Real-time cloth interlacement preview with custom warp/weft palettes and color-and-weave repeats.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Reed Sleying Plan</th>
+                  <td class="py-gutter-sm">Uses woven width, reed width, EPI, and DPI to calculate how many dents in to start sleying and generates your sleying pattern (such as 1-1-1-2).</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Yarn Stash Calculator</th>
+                  <td class="py-gutter-sm">Warp and weft yardage estimator factoring in EPI, PPI, loom waste, and shrinkage.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Access &amp; Cost</th>
+                  <td class="py-gutter-sm">Free browser-based weaving software running right in your HTML5 browser—zero downloads, zero paywalls.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Frequently Asked Questions Section -->
+        <section id="faq-module" aria-labelledby="faq-heading" class="bg-dark-surface-container border border-dark-outline rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">help</span>
+              <h2 id="faq-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary uppercase">FREQUENTLY ASKED QUESTIONS</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">DOSSIER_FAQ</span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <article class="bg-dark-background border border-dark-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg text-dark-primary">Is Project Fibre: Weave free?</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Yes. Project Fibre: Weave is 100% free online weaving draft software—no subscriptions, no desktop installs, and no paywalls. Open your browser and start drafting.
+              </p>
+            </article>
+
+            <article class="bg-dark-background border border-dark-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg text-dark-primary">Does it support .WIF files?</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Yes. Import existing .WIF (Weaving Information File) drafts to inspect or remix them, and export your finished patterns as standard .WIF files for sharing or loom transfer.
+              </p>
+            </article>
+
+            <article class="bg-dark-background border border-dark-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg text-dark-primary">How many shafts and treadles can I draft with?</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                You can draft anywhere from 2 to 16 shafts and 2 to 18 treadles, covering everything from classic 4-shaft and 8-shaft weaves up to full 16-shaft structures with editable threading, tie-up, treadling, and liftplans.
+              </p>
+            </article>
+
+            <article class="bg-dark-background border border-dark-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg text-dark-primary">What else is inside the Weave terminal?</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Beyond the multi-shaft draft grid, Project Fibre: Weave includes real-time drawdown simulation, color-and-weave repeat tools, a yarn stash calculator, and a reed sleying plan that uses woven width, reed width, EPI, and DPI to calculate your starting dent and sleying pattern (such as 1-1-1-2).
+              </p>
+            </article>
+          </div>
+        </section>
+
         <!-- Manila Folder Bottom Footer Strip -->
-        <footer class="border-t border-dark-outline-variant pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <footer class="border-t border-dark-outline-variant pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">PROJECT FIBRE // DOSSIER_01</span>
+          <nav aria-label="Footer cross-subdomain links" class="flex flex-wrap items-center gap-gutter-md">
+            <a href="https://weave.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary hover:underline uppercase">Launch Weave App</a>
+            <a href="https://blog.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary hover:underline uppercase">Weaving Guides &amp; Blog</a>
+          </nav>
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">STATUS: ALL CHANNELS NOMINAL</span>
         </footer>
 
