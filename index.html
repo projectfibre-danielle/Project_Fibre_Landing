@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Fibre: Weave — Free Online Weaving Draft App &amp; Pattern Editor</title>
-  <meta name="description" content="Project Fibre: Weave is a free online weaving draft app for 2–16 shafts and 2–18 treadles with interactive grids, .WIF import/export, and a yarn stash calculator.">
+  <meta name="description" content="Project Fibre: Weave is a free 2–16 shaft, 2–18 treadle weaving draft app with Double Width mode, T/B top-layer preview, .WIF I/O, and reed sleying.">
   <link rel="canonical" href="https://projectfibre.com/">
 
   <!-- Open Graph -->
@@ -10,13 +10,13 @@
   <meta property="og:site_name" content="Project Fibre">
   <meta property="og:url" content="https://projectfibre.com/">
   <meta property="og:title" content="Project Fibre: Weave — Free Online Weaving Draft App &amp; Pattern Editor">
-  <meta property="og:description" content="Project Fibre: Weave is a free online weaving draft app for 2–16 shafts and 2–18 treadles with interactive grids, .WIF import/export, and a yarn stash calculator.">
+  <meta property="og:description" content="Project Fibre: Weave is a free 2–16 shaft, 2–18 treadle weaving draft app with Double Width mode, T/B top-layer preview, .WIF I/O, and reed sleying.">
   <meta property="og:image" content="https://projectfibre.com/assets/logo.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Project Fibre: Weave — Free Online Weaving Draft App &amp; Pattern Editor">
-  <meta name="twitter:description" content="Project Fibre: Weave is a free online weaving draft app for 2–16 shafts and 2–18 treadles with interactive grids, .WIF import/export, and a yarn stash calculator.">
+  <meta name="twitter:description" content="Project Fibre: Weave is a free 2–16 shaft, 2–18 treadle weaving draft app with Double Width mode, T/B top-layer preview, .WIF I/O, and reed sleying.">
   <meta name="twitter:image" content="https://projectfibre.com/assets/logo.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -63,17 +63,19 @@
         "operatingSystem": "Web Browser",
         "browserRequirements": "Requires HTML5 and JavaScript",
         "isAccessibleForFree": true,
-        "description": "Free online 2–16 shaft and 2–18 treadle weaving draft editor with interactive threading, tie-up, and treadling grids, .WIF import/export, real-time drawdown preview, and a yarn stash calculator.",
+        "description": "Free online 2–16 shaft and 2–18 treadle weaving draft editor featuring Double Width mode, T/B treadle layer toggles, Top-Layer-Only drawdown preview, Rising/Sinking/Countermarch/Direct Tie-Up loom support, .WIF & PNG export, reed sleying plans, and a yarn stash calculator.",
         "creator": {
           "@id": "https://projectfibre.com/#organization"
         },
         "featureList": [
           "Multi-shaft weaving draft editor supporting 2–16 shafts and 2–18 treadles",
           "Interactive threading, tie-up, treadling, and liftplan grids",
-          "WIF (Weaving Information File) import and export",
-          "Real-time fabric drawdown and color-and-weave simulation",
+          "Double Width mode halving on-loom reed width (weaving width ÷ 2) and doubling ends per dent (e.g., 1-2 → 2-4) while keeping single-layer EPI/EPC and yarn totals accurate",
+          "Interactive T (Top layer) / B (Bottom layer) treadle toggles with Top-Layer-Only drawdown preview",
+          "Full loom mechanics support: Rising Shaft, Sinking Shaft, Countermarch (O / X), and Multi-Treadle / Direct Tie-Up",
+          "WIF (Weaving Information File) import/export and clean PNG pattern sheet export with T / B treadle strip and Top-Layer drawdown",
           "Reed sleying plan calculating starting dent and sleying pattern (e.g., 1-1-1-2) from woven width, reed width, EPI, and DPI",
-          "Built-in yarn stash calculator and warp/weft estimator"
+          "Built-in yarn stash calculator, warp/weft estimator, and updated Help guide"
         ],
         "offers": {
           "@type": "Offer",
@@ -121,10 +123,26 @@
           },
           {
             "@type": "Question",
+            "name": "Does Project Fibre: Weave support Double Width weaving?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Toggle Double Width from the top toolbar or Project Notes to draft two layers at once with one folded edge and one open selvedge. It halves your on-loom reed width (weaving width ÷ 2) and doubles ends per dent in the Reed Sley Plan (such as 1-2 → 2-4) while keeping single-layer EPI/EPC, total warp ends, and yarn yardage accurate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do T / B treadle toggles and Top-Layer-Only drawdown work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Double Width mode, T (Top layer) and B (Bottom layer) toggles sit directly above each treadle column. Assigning any treadle to B filters the live Drawdown and PNG exports to render only Top-layer picks and warp ends across Rising Shaft, Sinking Shaft, Countermarch (O / X), and Direct Tie-Up looms—without losing your underlying draft data."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "What else is inside the Weave terminal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Beyond the multi-shaft draft grid, Project Fibre: Weave includes real-time drawdown simulation, color-and-weave repeat tools, a yarn stash calculator, and a reed sleying plan that uses woven width, reed width, EPI, and DPI to calculate your starting dent and sleying pattern (such as 1-1-1-2)."
+              "text": "Beyond the multi-shaft draft grid and Double Width mode, Project Fibre: Weave packs live drawdown simulation, color-and-weave repeats, a yarn stash calculator, a reed sleying plan (starting dent and sequence like 1-1-1-2), clean PNG pattern sheet exports, and an updated built-in Help guide."
             }
           }
         ]
@@ -426,7 +444,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <!-- Bottom Line Up Front (BLUF) AI-Quotable Summary -->
               <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
-                Project Fibre: Weave is a free, browser-based weaving draft editor built for fiddly handed fiber fanatics and weavers who think in grids. Draft 2–16 shaft, 2–18 treadle patterns across interactive threading, tie-up, and treadling grids, import and export .WIF files, simulate live drawdowns, and calculate warp and weft yardage with the yarn stash calculator.
+                Project Fibre: Weave is a free, browser-based weaving draft editor built for fiddly handed fiber fanatics and weavers who think in grids. Draft 2–16 shaft, 2–18 treadle patterns—including Double Width two-layer weaves with T/B top-layer drawdown—import and export .WIF files, generate reed sleying plans, and calculate yarn stash yardage.
               </p>
 
               <!-- Quick Terminal Prompt Line -->
@@ -609,7 +627,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </header>
               <div>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                  Draft 2–16 shaft and 2–18 treadle patterns, simulate live drawdowns, and export .WIF files inside a crisp coder-green loom terminal for those who get kraken. Built for weavers who think in grids.
+                  Draft 2–16 shaft and 2–18 treadle patterns—including Double Width two-layer drafts with T/B top-layer preview—simulate live drawdowns across rising, sinking, and countermarch looms, and export .WIF or PNG pattern sheets inside a crisp coder-green loom terminal for those who get kraken. Built for weavers who think in grids.
                 </p>
               </div>
             </div>
@@ -675,20 +693,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-gutter-sm">2–16 shafts and 2–18 treadles with interactive threading, tie-up, treadling, and liftplan editing.</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">.WIF File I/O</th>
-                  <td class="py-gutter-sm">Standard Weaving Information File (.WIF) import and export so drafts move cleanly between looms and software.</td>
+                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Double Width Mode</th>
+                  <td class="py-gutter-sm">Toggle from the top toolbar or Project Notes to weave two layers at once (one folded edge, one open selvedge). Halves on-loom reed width (weaving width ÷ 2) while keeping single-layer EPI/EPC, total warp ends, and yarn yardage/meterage accurate.</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Live Drawdown</th>
-                  <td class="py-gutter-sm">Real-time cloth interlacement preview with custom warp/weft palettes and color-and-weave repeats.</td>
+                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top md:whitespace-nowrap">Double Width Double Weave Function</th>
+                  <td class="py-gutter-sm">Interactive T (Top) and B (Bottom) toggles above each treadle filter the live Drawdown and PNG views to Top-layer picks and warp ends without losing underlying draft data when toggling Double Width off and back on.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Loom Mechanics</th>
+                  <td class="py-gutter-sm">Full support for Rising Shaft, Sinking Shaft (clean interlacement inversion without flipping layers), Countermarch (O / X), and Multi-Treadle / Direct Tie-Up looms.</td>
                 </tr>
                 <tr>
                   <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Reed Sleying Plan</th>
-                  <td class="py-gutter-sm">Uses woven width, reed width, EPI, and DPI to calculate how many dents in to start sleying and generates your sleying pattern (such as 1-1-1-2).</td>
+                  <td class="py-gutter-sm">Uses woven width, reed width, EPI, and DPI to calculate how many dents in to start sleying and generates your sleying pattern (such as 1-1-1-2), automatically doubling ends per dent in Double Width (such as 1-2 → 2-4).</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">.WIF, PNG &amp; Help</th>
+                  <td class="py-gutter-sm">Standard .WIF import/export plus clean PNG pattern sheets with wrapped Double-Width badges, sleying instructions, T / B treadle strip, Top-Layer drawdown, and an updated built-in Help guide.</td>
                 </tr>
                 <tr>
                   <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Yarn Stash Calculator</th>
-                  <td class="py-gutter-sm">Warp and weft yardage estimator factoring in EPI, PPI, loom waste, and shrinkage.</td>
+                  <td class="py-gutter-sm">Warp and weft yardage/meterage estimator factoring in single-layer EPI/EPC, PPI, loom waste, and shrinkage.</td>
                 </tr>
                 <tr>
                   <th scope="row" class="py-gutter-sm pr-gutter-md font-label text-label-sm text-dark-secondary uppercase align-top whitespace-nowrap">Access &amp; Cost</th>
@@ -732,9 +758,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <article class="bg-dark-background border border-dark-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg text-dark-primary">Does Project Fibre: Weave support Double Width weaving?</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Yes. Toggle Double Width from the top toolbar or Project Notes to draft two layers at once with one folded edge and one open selvedge. It halves your on-loom reed width (weaving width ÷ 2) and doubles ends per dent in the Reed Sley Plan (such as 1-2 → 2-4) while keeping single-layer EPI/EPC, total warp ends, and yarn yardage accurate.
+              </p>
+            </article>
+
+            <article class="bg-dark-background border border-dark-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-lg text-dark-primary">How do T / B treadle toggles and Top-Layer-Only drawdown work?</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                In Double Width mode, T (Top layer) and B (Bottom layer) toggles sit directly above each treadle column. Assigning any treadle to B filters the live Drawdown and PNG exports to render only Top-layer picks and warp ends across Rising Shaft, Sinking Shaft, Countermarch (O / X), and Direct Tie-Up looms—without losing your underlying draft data.
+              </p>
+            </article>
+
+            <article class="bg-dark-background border border-dark-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
               <h3 class="font-label text-label-lg text-dark-primary">What else is inside the Weave terminal?</h3>
               <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                Beyond the multi-shaft draft grid, Project Fibre: Weave includes real-time drawdown simulation, color-and-weave repeat tools, a yarn stash calculator, and a reed sleying plan that uses woven width, reed width, EPI, and DPI to calculate your starting dent and sleying pattern (such as 1-1-1-2).
+                Beyond the multi-shaft draft grid and Double Width mode, Project Fibre: Weave packs live drawdown simulation, color-and-weave repeats, a yarn stash calculator, a reed sleying plan (starting dent and sequence like 1-1-1-2), clean PNG pattern sheet exports, and an updated built-in Help guide.
               </p>
             </article>
           </div>
