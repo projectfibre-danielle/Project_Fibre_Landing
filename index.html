@@ -4,6 +4,7 @@
   <title>Project Fibre: Weave — Free Online Weaving Draft App &amp; Pattern Editor</title>
   <meta name="description" content="Project Fibre: Weave is a free 2–16 shaft, 2–18 treadle weaving draft app with Double Width mode, T/B top-layer preview, .WIF I/O, and reed sleying.">
   <link rel="canonical" href="https://projectfibre.com/">
+  <meta name="p:domain_verify" content="529000383a54a7e6b8816e92a2442adc"/>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -342,6 +343,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
   </style>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6bdbfa84adf441c381a1631187211485"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body class="bg-dark-background text-dark-on-background font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
 
@@ -782,7 +784,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Manila Folder Bottom Footer Strip -->
         <footer class="border-t border-dark-outline-variant pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">PROJECT FIBRE // DOSSIER_01</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">&copy; <span id="copyright-year">2026</span> PROJECT FIBRE // DOSSIER_01</span>
           <nav aria-label="Footer cross-subdomain links" class="flex flex-wrap items-center gap-gutter-md">
             <a href="https://weave.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary hover:underline uppercase">Launch Weave App</a>
             <a href="https://blog.projectfibre.com" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary hover:underline uppercase">Weaving Guides &amp; Blog</a>
@@ -831,6 +833,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       runTypeAnimation();
+
+      var yearEl = document.getElementById('copyright-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
     })();
   </script>
 
